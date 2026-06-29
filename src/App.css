@@ -34,8 +34,14 @@
 }
 
 @keyframes fadeSlideIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ── Shared typography ── */
@@ -73,7 +79,11 @@
   font-weight: 600;
   cursor: pointer;
   border: 2px solid transparent;
-  transition: background 0.18s, border-color 0.18s, transform 0.15s, box-shadow 0.18s;
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    transform 0.15s,
+    box-shadow 0.18s;
   min-width: 156px;
   line-height: 1.4;
 }
@@ -124,27 +134,51 @@
     background: #1e1b2e;
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
   }
-  .hint             { color: #9ca3af; }
-  .label            { color: #6b7280; }
-  .state-content h2 { color: #e0e7ff; }
+  .hint {
+    color: #9ca3af;
+  }
+  .label {
+    color: #6b7280;
+  }
+  .state-content h2 {
+    color: #e0e7ff;
+  }
 
-  .btn-primary { background: #4f46e5; }
-  .btn-primary:hover:not(:disabled) { background: #6366f1; }
+  .btn-primary {
+    background: #4f46e5;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #6366f1;
+  }
 
   .btn-secondary {
     background: #1e1b4b;
     border-color: #3730a3;
     color: #a5b4fc;
   }
-  .btn-secondary:hover:not(:disabled) { background: #2d2a5e; }
+  .btn-secondary:hover:not(:disabled) {
+    background: #2d2a5e;
+  }
 
-  .btn-outline { border-color: #374151; color: #9ca3af; }
-  .btn-outline:hover:not(:disabled) { border-color: #818cf8; color: #a5b4fc; }
+  .btn-outline {
+    border-color: #374151;
+    color: #9ca3af;
+  }
+  .btn-outline:hover:not(:disabled) {
+    border-color: #818cf8;
+    color: #a5b4fc;
+  }
 }
 
 /* ── Responsive ── */
 @media (max-width: 480px) {
-  .page      { padding: 1rem; }
-  .card-body { padding: 1.5rem 1.25rem; }
-  .btn       { min-width: 130px; }
+  .page {
+    padding: 1rem;
+  }
+  .card-body {
+    padding: 1.5rem 1.25rem;
+  }
+  .btn {
+    min-width: 130px;
+  }
 }

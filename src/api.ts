@@ -16,7 +16,7 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
 }
 
 export const claimCode = (): Promise<ClaimedCode> =>
-  request('/api/codes/claim', { method: 'POST' });
+  request("/api/codes/claim", { method: "POST" });
 
 export const markAsUsed = (id: string): Promise<{ success: boolean }> =>
-  request(`/api/codes/${id}/use`, { method: 'POST' });
+  request(`/api/codes/${id}/use`, { method: "POST" });

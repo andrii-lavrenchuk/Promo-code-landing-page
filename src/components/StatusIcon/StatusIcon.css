@@ -11,6 +11,15 @@
   line-height: 1;
 }
 
-.status-icon--success { background: #d1fae5; color: #059669; }
-.status-icon--warning { background: #fef3c7; color: #d97706; }
-.status-icon--error   { background: #fee2e2; color: #dc2626; }
+.status-icon--success {
+  background: #d1fae5;
+  color: #059669;
+}
+.status-icon--warning {
+  background: #fef3c7;
+  color: #d97706;
+}
+.status-icon--error {
+  background: #fee2e2;
+  color: #dc2626;
+}

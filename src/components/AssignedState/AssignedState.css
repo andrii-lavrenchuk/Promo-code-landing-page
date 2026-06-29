@@ -1,5 +1,5 @@
 .code-display {
-  font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
   font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -39,7 +39,9 @@
     border-color: #3730a3;
     color: #a5b4fc;
   }
-  .code-display:focus-visible { outline-color: #818cf8; }
+  .code-display:focus-visible {
+    outline-color: #818cf8;
+  }
 
   .inline-error {
     background: #431407;
@@ -49,5 +51,8 @@
 }
 
 @media (max-width: 480px) {
-  .code-display { font-size: 1.4rem; padding: 0.75rem 1rem; }
+  .code-display {
+    font-size: 1.4rem;
+    padding: 0.75rem 1rem;
+  }
 }

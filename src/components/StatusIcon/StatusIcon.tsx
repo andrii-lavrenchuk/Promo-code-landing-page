@@ -1,11 +1,11 @@
-import './StatusIcon.css';
+import "./StatusIcon.css";
 
-type Variant = 'success' | 'warning' | 'error';
+type Variant = "success" | "warning" | "error";
 
 const SYMBOLS: Record<Variant, string> = {
-  success: '✓',
-  warning: '!',
-  error: '✕',
+  success: "✓",
+  warning: "!",
+  error: "✕",
 };
 
 export default function StatusIcon({ variant }: { variant: Variant }) {

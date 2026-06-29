@@ -10,13 +10,7 @@ import ErrorState from "./components/ErrorState/ErrorState";
 import "./App.css";
 
 type Status =
-  | "idle"
-  | "loading"
-  | "assigned"
-  | "marking"
-  | "used"
-  | "empty"
-  | "error";
+  "idle" | "loading" | "assigned" | "marking" | "used" | "empty" | "error";
 
 interface AppState {
   status: Status;

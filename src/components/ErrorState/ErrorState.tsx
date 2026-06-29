@@ -1,5 +1,5 @@
-import { type RefObject } from 'react';
-import StatusIcon from '../StatusIcon/StatusIcon';
+import { type RefObject } from "react";
+import StatusIcon from "../StatusIcon/StatusIcon";
 
 interface Props {
   message: string | null;

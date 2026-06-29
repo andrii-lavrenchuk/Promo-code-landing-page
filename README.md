@@ -16,9 +16,9 @@ npm run dev
 
 This starts both processes concurrently:
 
-| Process | URL |
-|---------|-----|
-| Mock API server | `http://localhost:3001` |
+| Process                 | URL                     |
+| ----------------------- | ----------------------- |
+| Mock API server         | `http://localhost:3001` |
 | Vite dev server (React) | `http://localhost:5173` |
 
 Open `http://localhost:5173` in your browser.
@@ -74,10 +74,10 @@ npm run client   # Vite only
 
 ## API Reference
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/api/codes/claim` | Claims the next available code and returns it |
-| `POST` | `/api/codes/:id/use` | Marks a claimed code as consumed |
+| Method | Path                 | Description                                   |
+| ------ | -------------------- | --------------------------------------------- |
+| `POST` | `/api/codes/claim`   | Claims the next available code and returns it |
+| `POST` | `/api/codes/:id/use` | Marks a claimed code as consumed              |
 
 POST is used for both endpoints because they mutate server state — GET requests can be cached or replayed by browsers and proxies, which could hand out the same code twice.
 
@@ -101,26 +101,26 @@ Each status maps to exactly one rendered component, so impossible combinations
 
 ### Component breakdown
 
-| Component | Responsibility |
-|-----------|---------------|
-| `CardHeader` | Static logo, title, and subtitle |
-| `IdleState` | Entry point — "Get a code" button |
-| `LoadingState` | Spinner with accessible live region |
+| Component       | Responsibility                                                                  |
+| --------------- | ------------------------------------------------------------------------------- |
+| `CardHeader`    | Static logo, title, and subtitle                                                |
+| `IdleState`     | Entry point — "Get a code" button                                               |
+| `LoadingState`  | Spinner with accessible live region                                             |
 | `AssignedState` | Displays the claimed code; "Mark as used" button; inline error on retry failure |
-| `StatusIcon` | Reusable coloured circle icon shared by Used / Empty / Error states |
-| `UsedState` | Success confirmation with code name |
-| `EmptyState` | Pool exhausted message |
-| `ErrorState` | Generic server/network error with retry |
+| `StatusIcon`    | Reusable coloured circle icon shared by Used / Empty / Error states             |
+| `UsedState`     | Success confirmation with code name                                             |
+| `EmptyState`    | Pool exhausted message                                                          |
+| `ErrorState`    | Generic server/network error with retry                                         |
 
 ### Edge cases
 
-| Scenario | Behaviour |
-|----------|-----------|
-| Pool exhausted | Server returns `no_codes_left`; UI shows `empty` state |
-| Network / server error on claim | `error` state; user can retry from idle |
-| Failed mark-as-used | Returns to `assigned` with an inline error banner — user keeps their code and can retry |
-| Double-submit | Structurally impossible: the button only exists in `assigned` state, which transitions to `marking` before any response arrives |
-| Accessibility | `role="status"` / `role="alert"` on state wrappers; focus shifts programmatically after each transition; spinner is `aria-hidden` with a live-region text label; all interactive elements have `:focus-visible` rings |
+| Scenario                        | Behaviour                                                                                                                                                                                                             |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pool exhausted                  | Server returns `no_codes_left`; UI shows `empty` state                                                                                                                                                                |
+| Network / server error on claim | `error` state; user can retry from idle                                                                                                                                                                               |
+| Failed mark-as-used             | Returns to `assigned` with an inline error banner — user keeps their code and can retry                                                                                                                               |
+| Double-submit                   | Structurally impossible: the button only exists in `assigned` state, which transitions to `marking` before any response arrives                                                                                       |
+| Accessibility                   | `role="status"` / `role="alert"` on state wrappers; focus shifts programmatically after each transition; spinner is `aria-hidden` with a live-region text label; all interactive elements have `:focus-visible` rings |
 
 ### Adding more codes
 
@@ -128,7 +128,7 @@ Open `server/index.js` and extend the `codes` array, then restart the server:
 
 ```js
 const codes = [
-  { id: '1', code: 'SUMMER25',  status: 'available' },
+  { id: "1", code: "SUMMER25", status: "available" },
   // add more entries here
 ];
 ```

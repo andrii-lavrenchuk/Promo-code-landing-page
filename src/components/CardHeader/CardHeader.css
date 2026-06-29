@@ -32,11 +32,19 @@
     background: linear-gradient(180deg, #2d2a42 0%, #1e1b2e 100%);
     border-bottom-color: #3730a3;
   }
-  .card-header h1 { color: #e0e7ff; }
-  .subtitle { color: #9ca3af; }
+  .card-header h1 {
+    color: #e0e7ff;
+  }
+  .subtitle {
+    color: #9ca3af;
+  }
 }
 
 @media (max-width: 480px) {
-  .card-header { padding: 1.5rem 1.25rem 1.25rem; }
-  .card-header h1 { font-size: 1.25rem; }
+  .card-header {
+    padding: 1.5rem 1.25rem 1.25rem;
+  }
+  .card-header h1 {
+    font-size: 1.25rem;
+  }
 }
