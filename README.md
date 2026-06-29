@@ -30,25 +30,43 @@ npm run server   # Express mock only
 npm run client   # Vite only
 ```
 
-### Admin: inspect pool state
-
-```bash
-curl http://localhost:3001/api/codes
-```
-
 ---
 
 ## Project Structure
 
 ```
 ├── server/
-│   └── index.js          # Express mock API (in-memory pool)
+│   └── index.js                  # Express mock API (in-memory pool)
 ├── src/
-│   ├── api.ts            # Typed fetch wrappers
-│   ├── App.tsx           # Single-page app, all UI states
-│   ├── App.css           # Component styles
-│   └── index.css         # Global reset
-├── vite.config.ts        # Proxies /api → localhost:3001
+│   ├── components/
+│   │   ├── CardHeader/
+│   │   │   ├── CardHeader.tsx    # Logo, title, subtitle
+│   │   │   └── CardHeader.css
+│   │   ├── IdleState/
+│   │   │   └── IdleState.tsx     # "Get a code" prompt
+│   │   ├── LoadingState/
+│   │   │   ├── LoadingState.tsx  # Spinner shown while fetching or marking
+│   │   │   └── LoadingState.css
+│   │   ├── AssignedState/
+│   │   │   ├── AssignedState.tsx # Code display + "Mark as used" button
+│   │   │   └── AssignedState.css
+│   │   ├── StatusIcon/
+│   │   │   ├── StatusIcon.tsx    # Shared icon circle (success / warning / error)
+│   │   │   └── StatusIcon.css
+│   │   ├── UsedState/
+│   │   │   └── UsedState.tsx     # Success confirmation
+│   │   ├── EmptyState/
+│   │   │   └── EmptyState.tsx    # No codes left
+│   │   └── ErrorState/
+│   │       └── ErrorState.tsx    # Generic error with retry
+│   ├── api.ts                    # Typed fetch wrappers (claimCode, markAsUsed)
+│   ├── App.tsx                   # State machine + component composition
+│   ├── App.css                   # Page layout, card shell, shared buttons/typography
+│   ├── index.css                 # Global reset
+│   └── main.tsx                  # Entry point
+├── public/
+│   └── favicon.svg
+├── vite.config.ts                # Proxies /api → localhost:3001
 └── package.json
 ```
 
@@ -58,67 +76,83 @@ curl http://localhost:3001/api/codes
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `POST` | `/api/codes/claim` | Returns and claims the next available code |
+| `POST` | `/api/codes/claim` | Claims the next available code and returns it |
 | `POST` | `/api/codes/:id/use` | Marks a claimed code as consumed |
-| `GET`  | `/api/codes` | Admin view of all codes and their status |
+
+POST is used for both endpoints because they mutate server state — GET requests can be cached or replayed by browsers and proxies, which could hand out the same code twice.
 
 ---
 
-## Explanation
+## How It Works
 
-### Frontend approach
+### State machine
 
-The entire UI lives in a single `App.tsx` component. Rather than managing separate
-booleans for loading, error, and success, the component is driven by a **status
-enum** (`idle | loading | assigned | marking | used | empty | error`). Each value
-maps to exactly one rendered block, so impossible combinations (e.g. "loading AND
-showing a code") cannot exist. State transitions are linear and easy to follow in
-code review.
+`App.tsx` drives the UI with a single status enum rather than separate boolean flags:
 
-The API layer (`api.ts`) is a thin wrapper around `fetch` that throws a typed error
-object on non-2xx responses. This keeps the component free of HTTP knowledge and
-makes the error shape predictable.
+```
+idle → loading → assigned → marking → used
+                          ↘ (error on mark) → assigned (retry)
+     ↘ (no codes left) → empty
+     ↘ (server error)  → error
+```
 
-CSS has no external library dependency — just custom properties and utility classes.
-State transitions use a CSS `fadeSlideIn` animation that triggers on mount. Dark mode
-is handled via `@media (prefers-color-scheme: dark)`.
+Each status maps to exactly one rendered component, so impossible combinations
+(e.g. "loading AND showing a code") cannot exist at the type level.
 
-### State & edge case handling
+### Component breakdown
+
+| Component | Responsibility |
+|-----------|---------------|
+| `CardHeader` | Static logo, title, and subtitle |
+| `IdleState` | Entry point — "Get a code" button |
+| `LoadingState` | Spinner with accessible live region |
+| `AssignedState` | Displays the claimed code; "Mark as used" button; inline error on retry failure |
+| `StatusIcon` | Reusable coloured circle icon shared by Used / Empty / Error states |
+| `UsedState` | Success confirmation with code name |
+| `EmptyState` | Pool exhausted message |
+| `ErrorState` | Generic server/network error with retry |
+
+### Edge cases
 
 | Scenario | Behaviour |
 |----------|-----------|
-| Normal claim | `idle → loading → assigned` |
-| Pool exhausted | Server returns `no_codes_left`; UI shows `empty` state with a "Try again" prompt |
-| Network / server error on claim | `error` state with the server message; user can retry from idle |
-| Successful mark-as-used | `assigned → marking → used`; confirmation names the consumed code |
-| Failed mark-as-used | Returns to `assigned` with an **inline error banner** — the user keeps their code and can retry without losing it |
-| Double-submit | Impossible: the "Mark as used" button is only rendered in `assigned` state, which transitions to `marking` on first click before any response arrives |
-| Accessibility | `role="status"` / `role="alert"` for screen-reader announcements; focus shifts programmatically (`useEffect + ref.focus()`) to the new content after each state change; spinner is `aria-hidden` with a live-region text label; all interactive elements have visible `:focus-visible` rings |
+| Pool exhausted | Server returns `no_codes_left`; UI shows `empty` state |
+| Network / server error on claim | `error` state; user can retry from idle |
+| Failed mark-as-used | Returns to `assigned` with an inline error banner — user keeps their code and can retry |
+| Double-submit | Structurally impossible: the button only exists in `assigned` state, which transitions to `marking` before any response arrives |
+| Accessibility | `role="status"` / `role="alert"` on state wrappers; focus shifts programmatically after each transition; spinner is `aria-hidden` with a live-region text label; all interactive elements have `:focus-visible` rings |
 
-### How this would work in a real shared-use setup
+### Adding more codes
 
-The critical requirement is that two simultaneous users never receive the same code.
+Open `server/index.js` and extend the `codes` array, then restart the server:
 
-**Database layer**  
-Replace the in-memory array with a `promo_codes` table. The claim endpoint should
-use a database-level atomic operation — either `SELECT ... FOR UPDATE SKIP LOCKED`
-(PostgreSQL) or an optimistic-concurrency `UPDATE ... WHERE status = 'available'`
-with a row-count check. This prevents two requests racing to claim the same row.
+```js
+const codes = [
+  { id: '1', code: 'SUMMER25',  status: 'available' },
+  // add more entries here
+];
+```
 
-**Session / identity**  
-Attach the claimed code to the authenticated user's session or user record so they
-can retrieve it again after a page refresh. A `claimed_by` foreign key on the code
-row is sufficient.
+The pool resets every time the server restarts (in-memory only).
 
-**Code expiry**  
-Add a `claimed_at` timestamp and a background job that releases codes claimed but
-never marked used within a grace period (e.g. 24 h).
+---
 
-**Audit log**  
-Append-only `code_events` table (`claimed`, `used`, `expired`) for usage reporting
-without mutating the primary row.
+## Production Considerations
 
-**Scale**  
-The API itself is stateless — horizontal scaling works as long as all instances share
-the same database. A Redis `SETNX` lock is an alternative for very high-throughput
-scenarios where database row-locking is a bottleneck.
+**Database layer** — Replace the in-memory array with a `promo_codes` table. Use
+`SELECT ... FOR UPDATE SKIP LOCKED` (PostgreSQL) or an optimistic
+`UPDATE ... WHERE status = 'available'` with a row-count check to prevent two
+requests claiming the same code simultaneously.
+
+**Session / identity** — Attach the claimed code to the user's session or record
+via a `claimed_by` foreign key so they can retrieve it after a page refresh.
+
+**Code expiry** — Add a `claimed_at` timestamp and a background job that releases
+codes claimed but never marked used within a grace period (e.g. 24 h).
+
+**Audit log** — An append-only `code_events` table (`claimed`, `used`, `expired`)
+supports usage reporting without mutating the primary row.
+
+**Scale** — The API is stateless; horizontal scaling works as long as all instances
+share the same database. Redis `SETNX` is an alternative for very high-throughput
+scenarios where row-locking becomes a bottleneck.
