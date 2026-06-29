@@ -1,0 +1,42 @@
+.card-header {
+  padding: 2rem 2rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid #ede9fe;
+  background: linear-gradient(180deg, #f5f3ff 0%, #fff 100%);
+}
+
+.logo {
+  display: block;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.card-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card-header {
+    background: linear-gradient(180deg, #2d2a42 0%, #1e1b2e 100%);
+    border-bottom-color: #3730a3;
+  }
+  .card-header h1 { color: #e0e7ff; }
+  .subtitle { color: #9ca3af; }
+}
+
+@media (max-width: 480px) {
+  .card-header { padding: 1.5rem 1.25rem 1.25rem; }
+  .card-header h1 { font-size: 1.25rem; }
+}

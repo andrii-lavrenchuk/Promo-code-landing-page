@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(cd \"d:\\\\Andrii\\\\projects\\\\Promo code landing page\\\\Promo-code-landing-page\" && Start-Process powershell -ArgumentList \"-NoExit\", \"-Command\", \"cd 'd:\\\\Andrii\\\\projects\\\\Promo code landing page\\\\Promo-code-landing-page'; npm run dev\" -WindowStyle Normal)",
+      "Bash(ls /c/Users/Lenovo/AppData/Local/ms-playwright/ 2>/dev/null | head -20)",
+      "Read(//c/Users/Lenovo/AppData/Local/**)"
+    ]
+  }
+}
