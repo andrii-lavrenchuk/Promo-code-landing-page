@@ -39,6 +39,9 @@ npm run client   # Vite only
 │   └── index.js                  # Express mock API (in-memory pool)
 ├── src/
 │   ├── components/
+│   │   ├── Button/
+│   │   │   ├── Button.tsx        # Reusable button (variant: primary | secondary | outline)
+│   │   │   └── Button.css
 │   │   ├── CardHeader/
 │   │   │   ├── CardHeader.tsx    # Logo, title, subtitle
 │   │   │   └── CardHeader.css
@@ -56,12 +59,12 @@ npm run client   # Vite only
 │   │   ├── UsedState/
 │   │   │   └── UsedState.tsx     # Success confirmation
 │   │   ├── EmptyState/
-│   │   │   └── EmptyState.tsx    # No codes left
+│   │   │   └── EmptyState.tsx    # Pool exhausted
 │   │   └── ErrorState/
 │   │       └── ErrorState.tsx    # Generic error with retry
 │   ├── api.ts                    # Typed fetch wrappers (claimCode, markAsUsed)
 │   ├── App.tsx                   # State machine + component composition
-│   ├── App.css                   # Page layout, card shell, shared buttons/typography
+│   ├── App.css                   # Page layout, card shell, shared typography
 │   ├── index.css                 # Global reset
 │   └── main.tsx                  # Entry point
 ├── public/
@@ -103,6 +106,7 @@ Each status maps to exactly one rendered component, so impossible combinations
 
 | Component       | Responsibility                                                                  |
 | --------------- | ------------------------------------------------------------------------------- |
+| `Button`        | Reusable button with `variant` prop (`primary`, `secondary`, `outline`); owns all button styles |
 | `CardHeader`    | Static logo, title, and subtitle                                                |
 | `IdleState`     | Entry point — "Get a code" button                                               |
 | `LoadingState`  | Spinner with accessible live region                                             |
