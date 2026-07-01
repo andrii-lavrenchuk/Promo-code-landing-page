@@ -1,5 +1,6 @@
 import { type RefObject } from "react";
 import { type ClaimedCode } from "../../api";
+import Button from "../Button/Button";
 import "./AssignedState.css";
 
 interface Props {
@@ -33,9 +34,9 @@ export default function AssignedState({
         {code.code}
       </div>
       <p className="hint">Copy this code and enter it at checkout.</p>
-      <button className="btn btn-secondary" onClick={onMarkUsed}>
+      <Button variant="secondary" onClick={onMarkUsed}>
         Mark as used
-      </button>
+      </Button>
     </div>
   );
 }

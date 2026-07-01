@@ -1,4 +1,5 @@
 import { type RefObject } from "react";
+import Button from "../Button/Button";
 import StatusIcon from "../StatusIcon/StatusIcon";
 
 interface Props {
@@ -20,9 +21,9 @@ export default function EmptyState({ onReset, messageRef }: Props) {
       <p className="hint">
         All codes have been claimed. Please check back later.
       </p>
-      <button className="btn btn-outline" onClick={onReset}>
+      <Button variant="outline" onClick={onReset}>
         Try again
-      </button>
+      </Button>
     </div>
   );
 }

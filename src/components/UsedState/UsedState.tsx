@@ -1,4 +1,5 @@
 import { type RefObject } from "react";
+import Button from "../Button/Button";
 import StatusIcon from "../StatusIcon/StatusIcon";
 
 interface Props {
@@ -21,9 +22,9 @@ export default function UsedState({ code, onReset, messageRef }: Props) {
       <p className="hint">
         <strong>{code}</strong> has been consumed and removed from the pool.
       </p>
-      <button className="btn btn-outline" onClick={onReset}>
+      <Button variant="outline" onClick={onReset}>
         Get another code
-      </button>
+      </Button>
     </div>
   );
 }

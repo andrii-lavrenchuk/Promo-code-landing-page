@@ -1,4 +1,5 @@
 import { type RefObject } from "react";
+import Button from "../Button/Button";
 import StatusIcon from "../StatusIcon/StatusIcon";
 
 interface Props {
@@ -13,9 +14,9 @@ export default function ErrorState({ message, onReset, messageRef }: Props) {
       <StatusIcon variant="error" />
       <h2>Something went wrong</h2>
       <p className="hint">{message}</p>
-      <button className="btn btn-outline" onClick={onReset}>
+      <Button variant="outline" onClick={onReset}>
         Try again
-      </button>
+      </Button>
     </div>
   );
 }
